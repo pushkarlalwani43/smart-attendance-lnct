@@ -7,7 +7,7 @@ Face-recognition attendance demo developed by **Pushkar Lalwani, Abhinay Kourav,
 - MySQL-backed users and attendance records
 - Webcam capture and image-upload attendance
 - OpenCV face descriptor and recognition
-- Architecture ready for MediaPipe face landmarks and YOLO person detection
+- MediaPipe face validation and optional YOLO person detection integration
 - Face enrollment, attendance history and CSV export
 
 ## Run locally
@@ -33,3 +33,5 @@ For a no-database temporary demo, set `DEMO_SQLITE=true`. Do not use that option
 
 ## Tech stack
 Flask, SQLAlchemy, MySQL, OpenCV, MediaPipe, YOLO (Ultralytics), HTML/CSS/JavaScript.
+
+> **Cloud note:** The deployment uses OpenCV and MediaPipe. YOLO is deliberately optional in `app.py`: it activates when a local/custom model path is set with `YOLO_MODEL_PATH`. This keeps the live student demo small enough for an entry-level host, while preserving the YOLO integration point in the source code.
