@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: lnct-smart-attendence
+    env: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
